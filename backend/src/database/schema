@@ -141,7 +141,6 @@ ALTER TABLE customers
     MODIFY COLUMN customer_fullname VARCHAR(100) NULL,
     MODIFY COLUMN customer_passwordhash VARCHAR(255) NULL,
     ADD COLUMN customer_phone_verified BOOLEAN NOT NULL DEFAULT FALSE;
-
 CREATE TABLE customer_otps (
   otp_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   customer_phone VARCHAR(15) NOT NULL,
@@ -181,3 +180,26 @@ CREATE TABLE order_payments (
         REFERENCES orders(order_id)
         ON DELETE RESTRICT
 );
+CREATE TABLE razorpay_webhook_events (
+    event_id VARCHAR(100) PRIMARY KEY,
+    event_type VARCHAR(100) NOT NULL,
+    received_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE cars (
+    car_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    car_brand VARCHAR(100) NOT NULL,
+    car_model VARCHAR(120) NOT NULL,
+    car_year SMALLINT UNSIGNED NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (car_id),
+    UNIQUE KEY unique_car_variant (
+        car_brand,
+        car_model,
+        car_year
+    ),
+    INDEX idx_car_brand (car_brand),
+    INDEX idx_car_brand_model (car_brand, car_model)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

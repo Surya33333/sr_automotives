@@ -8,6 +8,7 @@ import { addToCart, getCart, updateCartQuantity, removeCartItem, clearCart, merg
 import { createOrder, getCustomerOrders, getOrderById } from "../controllers/orderController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import { logoutCustomer } from "../controllers/authController.js";
+import { getCarBrands, getCarModels, getCarYears } from "../controllers/carControllers.js";
 
 const router = express.Router();
 
@@ -57,5 +58,10 @@ router.get("/orders", authMiddleware, getCustomerOrders);//Get All Orders for lo
 router.get("/orders/:orderId", authMiddleware, getOrderById);//Get Order Details by Order ID for logged in user
 
 router.get("/customer_reviews", getTestimonials);
+
+// Car dropdown options
+router.get("/cars/brands", getCarBrands);
+router.get("/cars/models", getCarModels);
+router.get("/cars/years", getCarYears);
 
 export default router;
