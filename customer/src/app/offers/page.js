@@ -413,7 +413,7 @@ export default function OffersPage() {
                         )}
                     {/* OFFERS GRID */}
                     {!loading && !error && displayedOffers.length > 0 && (
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
                             {displayedOffers.map((offer) => {
                                 const images = getOfferImages(offer);
                                 const offerImage = images[0] || null;
